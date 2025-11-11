@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>股票交易记录系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📈 股票交易记录系统</h1>
+            <div class="summary">
+                <div class="summary-item">
+                    <span class="label">总盈亏:</span>
+                    <span id="totalProfitLoss" class="value">¥0.00</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">总交易次数:</span>
+                    <span id="totalTransactions" class="value">0</span>
+                </div>
+            </div>
+            <div class="summary" style="margin-top: 15px; font-size: 0.9em; color: #666;">
+                <span>支持 A股（人民币）和 美股（美元）交易记录</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="add-transaction">
+                <h2>添加交易记录</h2>
+                <form id="transactionForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="marketType">市场类型</label>
+                            <select id="marketType" required>
+                                <option value="A股">A股</option>
+                                <option value="美股" selected>美股</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="stockCode">股票代码</label>
+                            <input type="text" id="stockCode" placeholder="A股: 000001 | 美股: AAPL" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="transactionType">交易类型</label>
+                            <select id="transactionType" required>
+                                <option value="buy">买入</option>
+                                <option value="sell">卖出</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">数量（股）</label>
+                            <input type="number" id="quantity" placeholder="100" min="1" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="price">价格</label>
+                            <input type="number" id="price" placeholder="10.50" step="0.01" min="0" required>
+                            <small id="priceUnit" style="color: #999; font-size: 0.85em;">（美元）</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">交易日期</label>
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">备注</label>
+                        <input type="text" id="notes" placeholder="可选备注信息">
+                    </div>
+                    <button type="submit" class="btn-primary">添加交易</button>
+                </form>
+            </section>
+
+            <section class="transactions-list">
+                <div class="section-header">
+                    <h2>交易记录</h2>
+                    <div class="filter-controls">
+                        <input type="text" id="searchInput" placeholder="搜索股票代码..." class="search-input">
+                        <button id="clearAllBtn" class="btn-danger">清空所有记录</button>
+                    </div>
+                </div>
+                <div id="transactionsContainer" class="transactions-container">
+                    <p class="empty-message">暂无交易记录，请添加第一条交易</p>
+                </div>
+            </section>
+
+            <section class="stock-summary">
+                <h2>持仓统计</h2>
+                <div id="stockSummaryContainer" class="stock-summary-container">
+                    <p class="empty-message">暂无持仓统计</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+

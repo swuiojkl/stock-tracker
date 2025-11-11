@@ -1,0 +1,13 @@
+{
+  "name": "stock-tracker",
+  "version": "1.0.0",
+  "description": "股票交易记录系统",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js && echo 'Build complete. Open index.html in browser.'"
+  },
+  "keywords": ["stock", "tracker", "trading"],
+  "author": "",
+  "license": "MIT"
+}
+
